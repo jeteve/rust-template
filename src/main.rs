@@ -1,3 +1,4 @@
+use rust_template::add_two;
 fn main() {
-    println!("Hello, world!");
+    println!("One plus two: {}", add_two(1));
 }
