@@ -1,4 +1,13 @@
-// This public API is tested in
+/**
+ * Adds two to the given argument.
+ *
+ * ```
+ * use rust_template::add_two;
+ *
+ * assert_eq!(add_two(1), 3);
+ *
+ * ```
+ */
 pub fn add_two(i: i32) -> i32 {
     add_one(add_one(i))
 }
