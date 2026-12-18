@@ -41,6 +41,19 @@ jobs:
     - name: Setup Rust
       uses: dtolnay/rust-toolchain@nightly
       # See doc: https://github.com/xd009642/tarpaulin
+
+    - name: Cache cargo and target
+      uses: actions/cache@v4
+      with:
+        path: |
+          ~/.cargo/registry/index/
+          ~/.cargo/registry/cache/
+          ~/.cargo/git/db/
+          target/
+        key: ${{ runner.os }}-cargo-${{ hashFiles('**/Cargo.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-cargo-
+
     - name: Tarpaulin
       run: |
         .devcontainer/postCreate.sh
