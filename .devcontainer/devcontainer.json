@@ -21,7 +21,7 @@
 	// "forwardPorts": [],
 
 	// Use 'postCreateCommand' to run commands after the container is created.
-	"postCreateCommand": "postCreate.sh"
+	"postCreateCommand": ".devcontainer/postCreate.sh"
 
 	// Configure tool-specific properties.
 	// "customizations": {},
