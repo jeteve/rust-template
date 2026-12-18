@@ -32,8 +32,7 @@ cargo tarpaulin --all-features \
 ## Benchmarking
 
 At time of writing, native benchmarking is not considered stable, so this contains an example of
-using the current best practice (criterion). See:
-https://doc.rust-lang.org/cargo/commands/cargo-bench.html
+using the current popular benchmark framework [criterion](https://crates.io/crates/criterion).
 
 To run the one simple benchmark from `benches`, run:
 
