@@ -2,7 +2,5 @@
 
 set -xe
 
-cargo install --locked cargo-audit
-
-# cargo install cargo-binstall
-# cargo binstall cargo-tarpaulin --no-confirm
+curl -L --proto '=https' --tlsv1.2 -sSf https://raw.githubusercontent.com/cargo-bins/cargo-binstall/main/install-from-binstall-release.sh | bash
+cargo binstall -y --locked cargo-audit
