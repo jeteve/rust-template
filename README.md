@@ -12,6 +12,16 @@ The cargo layout is inspired by https://doc.rust-lang.org/cargo/guide/project-la
 
 An example Rust workflow is in the `.github/` directory.
 
+## Property testing
+
+This implements a [property testing example](https://rustprojectprimer.com/testing/property.html) in `test/property_tests.rs`.
+
+Property testing is run as part of the standard `cargo test`.
+
+## Dependency security audit
+
+This installs `cargo audit` that allows scanning the dependencies for security issues.
+
 ## Code coverage
 
 This uses [Tarpaulin](https://github.com/xd009642/tarpaulin) to measure unit test code coverage. This is included in the github rust workflow

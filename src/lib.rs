@@ -13,7 +13,7 @@ pub fn add_two(i: i32) -> i32 {
 }
 
 fn add_one(i: i32) -> i32 {
-    i + 1
+    i.saturating_add(1)
 }
 
 // Private tests go here

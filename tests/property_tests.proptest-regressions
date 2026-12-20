@@ -1,0 +1,7 @@
+# Seeds for failure cases proptest has generated in the past. It is
+# automatically read and these particular cases re-run before any
+# novel cases are generated.
+#
+# It is recommended to check this file in to source control so that
+# everyone who runs the test benefits from these saved cases.
+cc d15795d0913525415addbf1f0a7912fb2a9fb913083bf6029f3538aa0154f89f # shrinks to input = _OutputSameContentsArgs { input: [53299, 53299] }
