@@ -34,6 +34,17 @@ jobs:
     - name: Run tests all with all features
       run: cargo test --all-features
 
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup Rust
+      uses: dtolnay/rust-toolchain@stable
+    - name: Run cargo audit
+      uses: RUSTSEC/cargo-audit-action@v1
+      with:
+        args: --deny warnings
+
   coverage:
     runs-on: ubuntu-latest
     steps:
