@@ -27,6 +27,8 @@ jobs:
     #     cache-targets: "true"
     #     # Cache ~/.cargo/registry/src
     #     cache-all-crates: "true"
+    - name: Clippy Linting
+      run: cargo clippy -- -D warnings
     - name: Build
       run: cargo build
     - name: Run basic tests
