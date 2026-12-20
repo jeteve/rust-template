@@ -32,9 +32,10 @@ If there are any errors, run `cargo update` to upgrade dependencies in the the w
 
 ## Code coverage
 
-This uses [Tarpaulin](https://github.com/xd009642/tarpaulin) to measure unit test code coverage. This is included in the github rust workflow
+This uses [Tarpaulin](https://github.com/xd009642/tarpaulin) to measure unit test code coverage. This is included in the github rust workflow.
 
-If you use the [devcontainer](https://containers.dev/), it's already installed.
+Run `.devcontainer/install-tarpaulin.sh` to install it locally.
+
 
 Run tarpaulin like this:
 

@@ -66,7 +66,7 @@ jobs:
 
     - name: Tarpaulin
       run: |
-        .devcontainer/postCreate.sh
+        .devcontainer/install-tarpaulin.sh
         cargo tarpaulin --all-features --exclude-files "benches/*" --run-types Tests --run-types Doctests --run-types Lib --timeout 120 --out xml
     
     # Upload to codecov.io. You will need to
