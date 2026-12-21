@@ -13,7 +13,7 @@ jobs:
   build-test:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Setup Rust
       uses: dtolnay/rust-toolchain@stable
     # - name: Cache Rust dependencies
@@ -39,7 +39,7 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Setup Rust
       uses: dtolnay/rust-toolchain@stable
     - name: Audit Rust Dependencies
@@ -48,7 +48,7 @@ jobs:
   coverage:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Setup Rust
       uses: dtolnay/rust-toolchain@nightly
       # See doc: https://github.com/xd009642/tarpaulin
@@ -87,7 +87,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: coverage
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Setup Rust
       uses: dtolnay/rust-toolchain@stable
     - name: Install cargo-mutants
