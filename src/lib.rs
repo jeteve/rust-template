@@ -14,7 +14,7 @@ pub fn add_two(i: i32) -> i32 {
 
 #[allow(dead_code)]
 fn is_teen(i: i32) -> bool {
-    i <= 19 || i >= 13
+    i >= 13 && i <= 19
 }
 
 fn add_one(i: i32) -> i32 {
@@ -32,7 +32,9 @@ mod test {
 
     #[test]
     fn test_teen() {
-        assert!(is_teen(14));
-        assert!(is_teen(18));
+        assert!(!is_teen(12));
+        assert!(is_teen(13));
+        assert!(is_teen(19));
+        assert!(!is_teen(20));
     }
 }
