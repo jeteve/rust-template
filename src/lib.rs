@@ -14,7 +14,7 @@ pub fn add_two(i: i32) -> i32 {
 
 #[allow(dead_code)]
 fn is_teen(i: i32) -> bool {
-    i >= 13 && i <= 19
+    (13..=19).contains(&i)
 }
 
 fn add_one(i: i32) -> i32 {
