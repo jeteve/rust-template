@@ -1,6 +1,14 @@
 # rust-template
 
-A template to start rust projects.
+An intentionally over-engineered template to start Rust projects or improve an existing Rust project.
+
+## Principles
+
+Only uses pure Rust ecosystem open source tools. No freemium third party services.
+
+## Environment
+
+This is best used with devcontainers.
 
 ## Cargo package structure.
 
@@ -12,11 +20,20 @@ The cargo layout is inspired by https://doc.rust-lang.org/cargo/guide/project-la
 
 An example Rust workflow is in the `.github/` directory.
 
+## Linting
+
+This uses clippy. The CI has a zero warning policy.
+
 ## Property testing
 
 This implements a [property testing example](https://rustprojectprimer.com/testing/property.html) in `test/property_tests.rs`.
 
 Property testing is run as part of the standard `cargo test`.
+
+## Mutation testing
+
+This uses [cargo mutants](https://mutants.rs/) to implement mutation testing.
+
 
 ## Dependency security audit
 

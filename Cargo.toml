@@ -9,6 +9,7 @@ readme = "README.md"
 default-run="rust-template"
 
 [dependencies]
+mutants = "0.0.4"
 
 [dev-dependencies]
 criterion = "0.8.2"

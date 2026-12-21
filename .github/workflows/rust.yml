@@ -44,7 +44,6 @@ jobs:
       uses: dtolnay/rust-toolchain@stable
     - name: Audit Rust Dependencies
       uses: actions-rust-lang/audit@v1
-      
 
   coverage:
     runs-on: ubuntu-latest
@@ -70,10 +69,46 @@ jobs:
       run: |
         .devcontainer/install-tarpaulin.sh
         cargo tarpaulin --all-features --exclude-files "benches/*" --run-types Tests --run-types Doctests --run-types Lib --timeout 120 --out xml
-    
+
+    - name: Save coverage report
+      uses: actions/upload-artifact@v4
+      with:
+        name: coverage-report
+        path: cobertura.xml
+        if-no-files-found: error
     # Upload to codecov.io. You will need to
     # get a token to make this work.
     # - name: Upload to codecov.io
     #   uses: codecov/codecov-action@v5
     #   with:
     #     token: ${{ secrets.CODECOV_TOKEN }}
+
+  mutants:
+    runs-on: ubuntu-latest
+    needs: coverage
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup Rust
+      uses: dtolnay/rust-toolchain@stable
+    - name: Install cargo-mutants
+      run: ./devcontainer/postCreate.sh
+    - name: Download coverage report
+      uses: actions/download-artifact@v4
+      with:
+        name: coverage-report
+    - name: Run mutants tests using covered files
+      run: |
+        covered_files_output=$(python3 tools/covered_files.py cobertura.xml)
+
+        if [ -z "$covered_files_output" ]; then
+          echo "No covered source files found in cobertura.xml" >&2
+          exit 1
+        fi
+
+        mapfile -t covered_files <<< "$covered_files_output"
+        file_filters=()
+        for filename in "${covered_files[@]}"; do
+          file_filters+=(--file "$filename")
+        done
+
+        cargo mutants "${file_filters[@]}" --all-features --no-fail-fast --no-report
