@@ -34,6 +34,8 @@ Property testing is run as part of the standard `cargo test`.
 
 This uses [cargo mutants](https://mutants.rs/) to implement mutation testing.
 
+This is also implemented in the CI workflow. Note that in the workflow, mutation testing
+uses the test coverage report to mutate only files covered by unit tests.
 
 ## Dependency security audit
 

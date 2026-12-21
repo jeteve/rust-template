@@ -111,4 +111,4 @@ jobs:
           file_filters+=(--file "$filename")
         done
 
-        cargo mutants "${file_filters[@]}" --all-features --no-fail-fast --no-report
+        cargo mutants "${file_filters[@]}" --all-features
