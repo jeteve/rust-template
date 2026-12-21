@@ -13,7 +13,7 @@ jobs:
   build-test:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v7.0.1
     - name: Setup Rust
       uses: dtolnay/rust-toolchain@stable
     # - name: Cache Rust dependencies
@@ -39,22 +39,22 @@ jobs:
   audit:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v7.0.1
     - name: Setup Rust
       uses: dtolnay/rust-toolchain@stable
     - name: Audit Rust Dependencies
-      uses: actions-rust-lang/audit@v1
+      uses: actions-rust-lang/audit@v1.2.7
 
   coverage:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v7.0.1
     - name: Setup Rust
       uses: dtolnay/rust-toolchain@nightly
       # See doc: https://github.com/xd009642/tarpaulin
 
     - name: Cache cargo and target
-      uses: actions/cache@v4
+      uses: actions/cache@v4.3.0
       with:
         path: |
           ~/.cargo/registry/index/
@@ -71,7 +71,7 @@ jobs:
         cargo tarpaulin --all-features --exclude-files "benches/*" --run-types Tests --run-types Doctests --run-types Lib --timeout 120 --out xml
 
     - name: Save coverage report
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v4.6.2
       with:
         name: coverage-report
         path: cobertura.xml
@@ -87,13 +87,13 @@ jobs:
     runs-on: ubuntu-latest
     needs: coverage
     steps:
-    - uses: actions/checkout@v7
+    - uses: actions/checkout@v7.0.1
     - name: Setup Rust
       uses: dtolnay/rust-toolchain@stable
     - name: Install cargo-mutants
       run: .devcontainer/postCreate.sh
     - name: Download coverage report
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v4.3.0
       with:
         name: coverage-report
     - name: Run mutants tests using covered files
